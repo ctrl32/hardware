@@ -17,7 +17,7 @@ tags:
 
 # Car cockpit
 
-An instrument cluster on a J1939 vehicle bus - speed and rpm gauges, gear, fuel, coolant, the warning lamps, the control units on the bus, the active fault code in words and the driver's settings.
+An instrument cluster on a J1939 vehicle bus - the speed and the rpm in thin arcs that change colour near their limits, the gear, fuel, coolant, the warning lamps, the control units on the bus, the active fault code in words and the driver's settings.
 
 **Download:** [car-cockpit.prj32](car-cockpit.prj32) - open it in the ctrl32 editor (**File → Open**).
 
@@ -25,11 +25,13 @@ An instrument cluster on a J1939 vehicle bus - speed and rpm gauges, gear, fuel,
 
 Five screens on the 7" glass:
 
-- **Cockpit** - speed and rpm gauges, the gear, fuel, coolant and
-  battery, the odometer and trip, the clock, the turn signals and the
-  warning lamps.
-- **Engine** - the engine's values in detail.
-- **Bus** - the **J1939** network: the panel's node, the engine, the
+- **Drive** - the speed as the largest number on the glass inside a
+  thin arc, the rpm with the engine's load as a second arc, the gear,
+  fuel, coolant and battery, the odometer and trip, the clock, the
+  turn signals and one strip of warning lamps.
+- **Engine** - six instruments, each an arc that fills and takes the
+  colour of where its value stands.
+- **Network** - the **J1939** network: the panel's node, the engine, the
   transmission and the brakes and whether they answer, the DM1 lamps,
   every signal with its parameter group.
 - **Faults** - the alarm list and the engine's active fault code
@@ -43,6 +45,12 @@ transmission and the brakes broadcast their parameter groups and the
 panel reads them - no program is needed for a value to arrive. In
 **demo mode** (on by default) the program SIM drives a cycle: pulls
 away, shifts, cruises, brakes, stops - and now and then a fault.
+
+Nothing in the programs serves the picture. The colours and the
+words come from the elements' **dynamics**: an arc blends from cyan
+through amber to red with its value, the gear and the fault code's
+meaning are texts picked by a number, a lamp is one icon whose colour
+a variable picks.
 
 ## The screens
 
@@ -66,9 +74,9 @@ away, shifts, cruises, brakes, stops - and now and then a fault.
 
 ## What you should see
 
-The cluster comes up in demo mode: the needles move through the drive
-cycle, the gear changes, the turn signals blink. Switch demo mode off on
-the Settings screen and connect the bus - the gauges then show the
+The cluster comes up in demo mode: the arcs follow the drive cycle,
+the gear changes, the turn signals blink. Switch demo mode off on the
+Settings screen and connect the bus - the cluster then shows the
 vehicle.
 
 

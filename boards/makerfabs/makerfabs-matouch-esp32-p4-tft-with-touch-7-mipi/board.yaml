@@ -18,9 +18,10 @@ touch: GT911
 limits:
   variables: 4096
   alarms: 512
-  blocks: 512
-  screens: 32
+  blocks: 4096
+  screens: 256
   widgets: 256
+  axes: 8
 free_gpio:
 - 20
 - 21
